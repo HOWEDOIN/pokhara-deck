@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Pokhara: the Himalayas without a trek</title>
+  <style>
+    :root {
+      --cream: #F7F4EC;
+      --cream-card: #EDE7DA;
+      --pine: #182B2D;
+      --pine-muted: #4E6365;
+      --pine-dark: #112224;
+      --terracotta: #B85A3A;
+      --amber: #DDA032;
+      --amber-soft: #F6E4BE;
+      --sage: #2D5A5C;
+      --credit-bg: rgba(17, 34, 36, 0.72);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #0D191A;
+      color: var(--pine);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .deck-shell {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slides-viewport {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: row;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .slides-viewport::-webkit-scrollbar {
+      display: none;
+    }
+
+    .slide-slot {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .slide {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-width: calc(100dvh * 9 / 16);
+      max-height: calc(100vw * 16 / 9);
+      aspect-ratio: 9 / 16;
+      background: var(--cream);
+      color: var(--pine);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 540px) {
+      .slide-slot {
+        padding: 14px 16px 54px;
+      }
+      .slide {
+        max-height: calc(100dvh - 68px);
+        max-width: calc((100dvh - 68px) * 9 / 16);
+        border-radius: 22px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      }
+    }
+
+    /* Typography */
+    .eyebrow {
+      font-size: clamp(12px, 3.3vw, 14px);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 5px;
+    }
+
+    h1, h2 {
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--pine);
+    }
+
+    h1 {
+      font-size: clamp(38px, 10.5vw, 52px);
+    }
+
+    h2 {
+      font-size: clamp(25px, 6.8vw, 33px);
+      margin-bottom: 9px;
+    }
+
+    .body-text {
+      font-size: clamp(15px, 4.1vw, 18px);
+      line-height: 1.4;
+      font-weight: 500;
+      color: var(--pine);
+    }
+
+    /* Photo Credit */
+    .photo-credit {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: var(--credit-bg);
+      color: var(--cream);
+      font-size: 10px;
+      line-height: 1.25;
+      padding: 4px 8px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+      max-width: 86%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      z-index: 3;
+    }
+
+    /* SLIDE 1: Full-screen cover photo with dark scrim */
+    .slide-1 {
+      background: var(--pine-dark);
+      justify-content: flex-end;
+    }
+
+    .slide-1 .full-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 42%;
+    }
+
+    .slide-1 .scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(13, 25, 26, 0.08) 0%,
+        rgba(13, 25, 26, 0.18) 42%,
+        rgba(13, 25, 26, 0.82) 72%,
+        rgba(13, 25, 26, 0.94) 100%
+      );
+    }
+
+    .slide-1 .photo-credit {
+      top: 12px;
+      right: 10px;
+      bottom: auto;
+    }
+
+    .slide-1 .cover-content {
+      position: relative;
+      z-index: 2;
+      padding: 28px 24px 36px;
+      color: var(--cream);
+    }
+
+    .slide-1 .cover-eyebrow {
+      font-size: clamp(11.5px, 3.2vw, 13.5px);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(247, 244, 236, 0.85);
+      margin-bottom: 6px;
+    }
+
+    .slide-1 h1 {
+      color: var(--cream);
+      font-size: clamp(44px, 12vw, 56px);
+      margin-bottom: 6px;
+    }
+
+    .slide-1 .subtitle {
+      font-size: clamp(21px, 5.8vw, 27px);
+      font-weight: 700;
+      color: var(--amber);
+      margin-bottom: 16px;
+      line-height: 1.15;
+    }
+
+    .slide-1 .dates {
+      display: inline-block;
+      font-size: clamp(14px, 3.8vw, 16.5px);
+      font-weight: 700;
+      color: var(--cream);
+      background: var(--terracotta);
+      padding: 7px 14px;
+      border-radius: 999px;
+    }
+
+    /* SLIDE 2: Overview with 4 thumbnail rows & highlighted banner */
+    .slide-2 {
+      padding: 24px 20px 20px;
+      justify-content: space-between;
+    }
+
+    .slide-2 h2 {
+      font-size: clamp(26px, 7.2vw, 33px);
+      margin-bottom: 12px;
+      padding-bottom: 9px;
+      border-bottom: 3px solid var(--amber);
+    }
+
+    .day-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .day-row {
+      display: grid;
+      grid-template-columns: 68px 1fr;
+      gap: 12px;
+      align-items: center;
+      background: var(--cream-card);
+      padding: 8px 10px 8px 8px;
+      border-radius: 13px;
+      border-left: 4px solid var(--terracotta);
+    }
+
+    .day-row.optional {
+      background: rgba(237, 231, 218, 0.45);
+      border-left: 4px solid var(--sage);
+      border-top: 1px dashed rgba(45, 90, 92, 0.35);
+      border-right: 1px dashed rgba(45, 90, 92, 0.35);
+      border-bottom: 1px dashed rgba(45, 90, 92, 0.35);
+    }
+
+    .day-thumb-wrap {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      border-radius: 9px;
+      overflow: hidden;
+      background: #DFD8C8;
+      flex-shrink: 0;
+    }
+
+    .day-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .day-thumb-credit {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(17, 34, 36, 0.72);
+      color: var(--cream);
+      font-size: 7.5px;
+      padding: 2px 3px;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .day-row .body-text {
+      font-size: clamp(13.5px, 3.7vw, 15.5px);
+      line-height: 1.32;
+      font-weight: 600;
+    }
+
+    .day-row .day-tag {
+      color: var(--terracotta);
+      font-weight: 800;
+    }
+
+    .day-row.optional .day-tag {
+      color: var(--sage);
+    }
+
+    .highlight-banner {
+      margin-top: 12px;
+      background: var(--amber);
+      color: var(--pine-dark);
+      padding: 12px 14px;
+      border-radius: 13px;
+      font-size: clamp(13.5px, 3.7vw, 16px);
+      font-weight: 800;
+      line-height: 1.28;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(221, 160, 50, 0.28);
+    }
+
+    /* SLIDES 3-7 & 9: Top 55% photo, crisp copy below */
+    .slide-photo-top .photo-box {
+      position: relative;
+      width: 100%;
+      height: 55%;
+      flex-shrink: 0;
+      overflow: hidden;
+      background: var(--pine-dark);
+    }
+
+    .slide-photo-top .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .slide-photo-top .text-box {
+      flex: 1;
+      padding: 16px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-top: 4px solid var(--amber);
+    }
+
+    .meta-pill {
+      margin-top: 10px;
+      background: var(--cream-card);
+      border-left: 4px solid var(--terracotta);
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: clamp(12.5px, 3.4vw, 14.5px);
+      font-weight: 700;
+      color: var(--pine);
+      line-height: 1.35;
+    }
+
+    .meta-pill.stack {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    /* SLIDE 8: Getting there & May weather */
+    .slide-logistics {
+      padding: 24px 20px 20px;
+      justify-content: space-between;
+    }
+
+    .slide-logistics h2 {
+      font-size: clamp(26px, 7vw, 32px);
+      padding-bottom: 9px;
+      border-bottom: 3px solid var(--amber);
+      margin-bottom: 12px;
+    }
+
+    .logistics-body {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .weather-strip {
+      background: var(--cream-card);
+      border-radius: 13px;
+      padding: 11px 13px;
+      border-left: 4px solid var(--sage);
+    }
+
+    .weather-title {
+      display: none;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 10px;
+    }
+
+    .weather-nums {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .weather-stat {
+      flex: 1;
+      background: var(--cream);
+      border-radius: 9px;
+      padding: 7px 8px;
+      text-align: center;
+    }
+
+    .weather-stat strong {
+      display: block;
+      font-size: clamp(16px, 4.4vw, 19px);
+      font-weight: 800;
+      color: var(--pine);
+      line-height: 1.1;
+    }
+
+    .weather-stat span {
+      font-size: 11px;
+      color: var(--pine-muted);
+      font-weight: 600;
+    }
+
+    .weather-note {
+      font-size: clamp(12.5px, 3.4vw, 14px);
+      line-height: 1.35;
+      color: var(--pine);
+      font-weight: 500;
+    }
+
+    .route-card {
+      background: var(--cream-card);
+      border-radius: 13px;
+      padding: 13px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .route-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--pine-muted);
+    }
+
+    .route-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .route-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: clamp(13px, 3.5vw, 14.5px);
+      background: rgba(247, 244, 236, 0.72);
+    }
+
+    .route-row.pick {
+      background: var(--sage);
+      color: var(--cream);
+    }
+
+    .route-row .mode {
+      font-weight: 800;
+    }
+
+    .route-row .time {
+      font-size: 11.5px;
+      opacity: 0.82;
+      margin-left: 5px;
+      font-weight: 600;
+    }
+
+    .route-row .cost {
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    /* SLIDE 10: Dark background budget calculator & bar chart */
+    .slide-budget {
+      background: var(--pine-dark);
+      color: var(--cream);
+      padding: 22px 20px 20px;
+      justify-content: space-between;
+    }
+
+    .budget-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        "head"
+        "controls"
+        "chart"
+        "tip"
+        "foot";
+      align-content: space-between;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .budget-head { grid-area: head; }
+    .budget-controls { grid-area: controls; }
+    .chart-card { grid-area: chart; }
+    .breakdown-box { grid-area: tip; }
+    .small-print { grid-area: foot; }
+
+    .slide-budget .eyebrow {
+      color: var(--amber);
+      margin-bottom: 3px;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .slide-budget .big-price {
+      font-size: clamp(34px, 9.2vw, 44px);
+      font-weight: 800;
+      color: var(--cream);
+      line-height: 1.05;
+    }
+
+    .group-badge {
+      font-size: clamp(12px, 3.3vw, 13.5px);
+      font-weight: 700;
+      color: var(--amber);
+      background: rgba(221, 160, 50, 0.14);
+      border: 1px solid rgba(221, 160, 50, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .slide-budget .sub-desc {
+      font-size: clamp(13px, 3.5vw, 15px);
+      color: #D2DEDF;
+      line-height: 1.35;
+    }
+
+    .budget-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      background: rgba(247, 244, 236, 0.08);
+      border: 1px solid rgba(247, 244, 236, 0.16);
+      border-radius: 999px;
+      padding: 3px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: #C7D6D7;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .seg-btn.active {
+      background: var(--amber);
+      color: var(--pine-dark);
+    }
+
+    .fly-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(247, 244, 236, 0.08);
+      border: 1px solid rgba(247, 244, 236, 0.2);
+      color: var(--cream);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+
+    .fly-toggle-btn.active {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+      color: var(--cream);
+    }
+
+    .fly-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(247, 244, 236, 0.35);
+      transition: background 0.2s;
+    }
+
+    .fly-toggle-btn.active .fly-dot {
+      background: var(--amber);
+    }
+
+    .chart-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(247, 244, 236, 0.14);
+      border-radius: 14px;
+      padding: 13px 14px;
+    }
+
+    .chart-title {
+      font-size: clamp(12.5px, 3.4vw, 14px);
+      font-weight: 700;
+      color: var(--amber);
+      margin-bottom: 9px;
+    }
+
+    .bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bar-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .bar-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: clamp(12px, 3.3vw, 13.5px);
+      font-weight: 600;
+      color: var(--cream);
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 9px;
+      background: rgba(247, 244, 236, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .breakdown-box {
+      font-size: clamp(12.5px, 3.4vw, 14px);
+      font-weight: 600;
+      color: var(--cream);
+      padding: 9px 11px;
+      background: rgba(184, 90, 58, 0.24);
+      border-left: 3px solid var(--terracotta);
+      border-radius: 8px;
+      line-height: 1.4;
+    }
+
+    .small-print {
+      font-size: clamp(11px, 2.9vw, 12px);
+      line-height: 1.35;
+      color: #A9BEC0;
+    }
+
+    /* SLIDE 11: Closing decisions */
+    .slide-closing {
+      padding: 26px 20px 22px;
+      justify-content: space-between;
+    }
+
+    .slide-closing h2 {
+      font-size: clamp(27px, 7.4vw, 34px);
+      padding-bottom: 10px;
+      border-bottom: 3px solid var(--terracotta);
+      margin-bottom: 14px;
+    }
+
+    .agree-list {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .agree-card {
+      background: var(--cream-card);
+      border-radius: 15px;
+      padding: 15px 15px;
+      border-left: 5px solid var(--amber);
+      font-size: clamp(14.5px, 4vw, 17px);
+      line-height: 1.38;
+      font-weight: 600;
+      color: var(--pine);
+    }
+
+    .agree-card:nth-child(2) {
+      border-left-color: var(--terracotta);
+    }
+
+    .agree-card:nth-child(3) {
+      border-left-color: var(--sage);
+    }
+
+    .vote-note {
+      margin-top: 12px;
+      font-size: clamp(11.5px, 3.1vw, 13px);
+      line-height: 1.38;
+      color: var(--pine-muted);
+      font-weight: 600;
+      text-align: center;
+      padding: 0 4px;
+    }
+
+    /* Viewer controls */
+    .nav-controls {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(13, 25, 26, 0.82);
+      border: 1px solid rgba(247, 244, 236, 0.1);
+      padding: 6px 12px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+      z-index: 20;
+    }
+
+    .dots {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(247, 244, 236, 0.35);
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .dot.active {
+      background: var(--amber);
+      transform: scale(1.3);
+    }
+
+    .nav-btn {
+      display: none;
+      background: rgba(247, 244, 236, 0.14);
+      color: var(--cream);
+      border: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.18s;
+    }
+
+    .nav-btn:hover {
+      background: rgba(247, 244, 236, 0.26);
+    }
+
+    .slide-counter {
+      display: none;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: rgba(247, 244, 236, 0.72);
+      font-variant-numeric: tabular-nums;
+      padding-left: 4px;
+    }
+
+    .view-toggle {
+      display: none;
+      background: rgba(247, 244, 236, 0.12);
+      border: 1px solid rgba(247, 244, 236, 0.18);
+      color: var(--cream);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.18s, border-color 0.18s;
+      white-space: nowrap;
+    }
+
+    .view-toggle:hover {
+      background: rgba(221, 160, 50, 0.22);
+      border-color: rgba(221, 160, 50, 0.5);
+    }
+
+    .side-arrow {
+      display: none;
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(247, 244, 236, 0.16);
+      background: rgba(17, 34, 36, 0.72);
+      color: var(--cream);
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+      z-index: 18;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(6px);
+      transition: background 0.18s, border-color 0.18s, opacity 0.18s;
+    }
+
+    .side-arrow:hover {
+      background: rgba(45, 90, 92, 0.9);
+      border-color: rgba(221, 160, 50, 0.55);
+    }
+
+    .side-arrow:disabled {
+      opacity: 0.22;
+      pointer-events: none;
+    }
+
+    .side-arrow.prev { left: 18px; }
+    .side-arrow.next { right: 18px; }
+
+    @media (min-width: 540px) {
+      .nav-btn {
+        display: inline-flex;
+      }
+      .slide-counter {
+        display: inline-block;
+      }
+    }
+
+    @media (max-width: 539px) {
+      .nav-controls {
+        bottom: 6px;
+        padding: 4px 10px;
+      }
+      .slide-1 .cover-content {
+        padding-bottom: 54px;
+      }
+    }
+
+    /* ============================================================
+       DESKTOP WIDESCREEN PRESENTATION MODE (>= 900px, default)
+       Keeps 9:16 mobile view untouched & toggleable via Phone view
+       ============================================================ */
+    @media (min-width: 900px) {
+      .view-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .side-arrow {
+        display: inline-flex;
+      }
+
+      body:not(.phone-mode) .slide-slot {
+        padding: 22px 76px 72px;
+      }
+
+      body:not(.phone-mode) .slide {
+        width: min(1040px, calc(100vw - 152px));
+        height: min(630px, calc(100dvh - 96px));
+        max-width: none;
+        max-height: none;
+        aspect-ratio: auto;
+        border-radius: 26px;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.58);
+      }
+
+      body:not(.phone-mode) .eyebrow {
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        margin-bottom: 8px;
+      }
+
+      body:not(.phone-mode) h2 {
+        font-size: clamp(32px, 3.2vw, 42px);
+        margin-bottom: 14px;
+      }
+
+      body:not(.phone-mode) .body-text {
+        font-size: clamp(17px, 1.55vw, 19.5px);
+        line-height: 1.5;
+      }
+
+      /* Slide 1 Cover widescreen */
+      body:not(.phone-mode) .slide-1 .full-photo {
+        object-position: 50% 42%;
+      }
+
+      body:not(.phone-mode) .slide-1 .scrim {
+        background: linear-gradient(
+          to top right,
+          rgba(13, 25, 26, 0.9) 0%,
+          rgba(13, 25, 26, 0.62) 44%,
+          rgba(13, 25, 26, 0.14) 76%,
+          rgba(13, 25, 26, 0.08) 100%
+        );
+      }
+
+      body:not(.phone-mode) .slide-1 .cover-content {
+        padding: 46px 56px 50px;
+        max-width: 680px;
+      }
+
+      body:not(.phone-mode) .slide-1 .cover-eyebrow {
+        font-size: 13px;
+        letter-spacing: 0.1em;
+        margin-bottom: 10px;
+      }
+
+      body:not(.phone-mode) .slide-1 h1 {
+        font-size: clamp(60px, 6.2vw, 80px);
+        margin-bottom: 8px;
+      }
+
+      body:not(.phone-mode) .slide-1 .subtitle {
+        font-size: clamp(26px, 2.5vw, 34px);
+        margin-bottom: 22px;
+      }
+
+      body:not(.phone-mode) .slide-1 .dates {
+        font-size: 15.5px;
+        padding: 9px 18px;
+      }
+
+      body:not(.phone-mode) .slide-1 .photo-credit {
+        top: auto;
+        bottom: 16px;
+        right: 18px;
+        font-size: 11px;
+      }
+
+      /* Slide 2 Overview: 2x2 grid */
+      body:not(.phone-mode) .slide-2 {
+        padding: 40px 48px 34px;
+      }
+
+      body:not(.phone-mode) .slide-2 h2 {
+        margin-bottom: 20px;
+        padding-bottom: 12px;
+      }
+
+      body:not(.phone-mode) .day-list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+        align-content: center;
+      }
+
+      body:not(.phone-mode) .day-row {
+        grid-template-columns: 96px 1fr;
+        gap: 16px;
+        padding: 12px 16px 12px 12px;
+        border-radius: 16px;
+      }
+
+      body:not(.phone-mode) .day-thumb-wrap {
+        width: 96px;
+        height: 96px;
+        border-radius: 12px;
+      }
+
+      body:not(.phone-mode) .day-thumb-credit {
+        font-size: 8.5px;
+      }
+
+      body:not(.phone-mode) .day-row .body-text {
+        font-size: 16px;
+        line-height: 1.42;
+      }
+
+      body:not(.phone-mode) .highlight-banner {
+        margin-top: 20px;
+        padding: 15px 20px;
+        font-size: 16px;
+      }
+
+      /* Slides 3-7 & 9: Side-by-side 54% photo / 46% copy split */
+      body:not(.phone-mode) .slide-photo-top {
+        flex-direction: row;
+      }
+
+      body:not(.phone-mode) .slide-photo-top .photo-box {
+        width: 54%;
+        height: 100%;
+      }
+
+      body:not(.phone-mode) .slide-photo-top .text-box {
+        width: 46%;
+        height: 100%;
+        padding: 42px 40px 38px;
+        border-top: none;
+        border-left: 5px solid var(--amber);
+      }
+
+      body:not(.phone-mode) .meta-pill {
+        padding: 13px 16px;
+        font-size: 14.5px;
+        line-height: 1.45;
+        border-radius: 10px;
+      }
+
+      body:not(.phone-mode) .photo-credit {
+        font-size: 11px;
+        padding: 5px 10px;
+        right: 14px;
+        bottom: 14px;
+      }
+
+      /* Slide 8 Weather & Transport: 2-column split */
+      body:not(.phone-mode) .slide-logistics {
+        padding: 38px 46px 34px;
+      }
+
+      body:not(.phone-mode) .slide-logistics h2 {
+        margin-bottom: 18px;
+        padding-bottom: 12px;
+      }
+
+      body:not(.phone-mode) .logistics-body {
+        display: grid;
+        grid-template-columns: 0.9fr 1.15fr;
+        gap: 20px;
+        align-items: stretch;
+      }
+
+      body:not(.phone-mode) .weather-strip {
+        padding: 20px 22px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        border-radius: 16px;
+      }
+
+      body:not(.phone-mode) .weather-title {
+        display: block;
+      }
+
+      body:not(.phone-mode) .weather-nums {
+        margin-bottom: 14px;
+      }
+
+      body:not(.phone-mode) .weather-stat {
+        padding: 14px 10px;
+        border-radius: 12px;
+      }
+
+      body:not(.phone-mode) .weather-stat strong {
+        font-size: 24px;
+        margin-bottom: 3px;
+      }
+
+      body:not(.phone-mode) .weather-stat span {
+        font-size: 12px;
+      }
+
+      body:not(.phone-mode) .weather-note {
+        font-size: 15px;
+        line-height: 1.5;
+      }
+
+      body:not(.phone-mode) .route-card {
+        padding: 20px 22px;
+        border-radius: 16px;
+        justify-content: space-between;
+      }
+
+      body:not(.phone-mode) .route-row {
+        padding: 10px 14px;
+        font-size: 15px;
+      }
+
+      body:not(.phone-mode) .route-row .time {
+        font-size: 13px;
+      }
+
+      /* Slide 10 Budget: 2-column dark layout */
+      body:not(.phone-mode) .slide-budget {
+        padding: 40px 48px 36px;
+      }
+
+      body:not(.phone-mode) .budget-grid {
+        grid-template-columns: 0.92fr 1.08fr;
+        grid-template-rows: auto auto auto auto;
+        grid-template-areas:
+          "head chart"
+          "controls chart"
+          "tip chart"
+          "foot chart";
+        column-gap: 32px;
+        row-gap: 16px;
+        align-content: center;
+        align-items: center;
+      }
+
+      body:not(.phone-mode) .chart-card {
+        align-self: center;
+      }
+
+      body:not(.phone-mode) .slide-budget .big-price {
+        font-size: clamp(46px, 4.6vw, 58px);
+      }
+
+      body:not(.phone-mode) .group-badge {
+        font-size: 14px;
+        padding: 5px 12px;
+      }
+
+      body:not(.phone-mode) .slide-budget .sub-desc {
+        font-size: 16px;
+      }
+
+      body:not(.phone-mode) .seg-btn,
+      body:not(.phone-mode) .fly-toggle-btn {
+        font-size: 13.5px;
+        padding: 7px 14px;
+      }
+
+      body:not(.phone-mode) .chart-card {
+        padding: 24px 26px;
+        border-radius: 18px;
+      }
+
+      body:not(.phone-mode) .chart-title {
+        font-size: 15px;
+        margin-bottom: 16px;
+      }
+
+      body:not(.phone-mode) .bar-list {
+        gap: 14px;
+      }
+
+      body:not(.phone-mode) .bar-label-row {
+        font-size: 14.5px;
+      }
+
+      body:not(.phone-mode) .bar-track {
+        height: 12px;
+      }
+
+      body:not(.phone-mode) .breakdown-box {
+        font-size: 14.5px;
+        padding: 13px 15px;
+      }
+
+      body:not(.phone-mode) .small-print {
+        font-size: 12.5px;
+        margin-top: 4px;
+      }
+
+      /* Slide 11 Closing: 3 horizontal cards */
+      body:not(.phone-mode) .slide-closing {
+        padding: 42px 48px 36px;
+      }
+
+      body:not(.phone-mode) .slide-closing h2 {
+        margin-bottom: 24px;
+        padding-bottom: 14px;
+      }
+
+      body:not(.phone-mode) .agree-list {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        align-items: stretch;
+      }
+
+      body:not(.phone-mode) .agree-card {
+        border-left: none;
+        border-top: 5px solid var(--amber);
+        padding: 24px 22px;
+        font-size: 17.5px;
+        line-height: 1.48;
+        display: flex;
+        align-items: flex-start;
+      }
+
+      body:not(.phone-mode) .agree-card:nth-child(2) {
+        border-left: none;
+        border-top-color: var(--terracotta);
+      }
+
+      body:not(.phone-mode) .agree-card:nth-child(3) {
+        border-left: none;
+        border-top-color: var(--sage);
+      }
+
+      body:not(.phone-mode) .vote-note {
+        font-size: 13.5px;
+        margin-top: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck-shell">
+    <button class="side-arrow prev" id="sidePrevBtn" aria-label="Previous slide">&#8249;</button>
+    <button class="side-arrow next" id="sideNextBtn" aria-label="Next slide">&#8250;</button>
+
+    <div class="slides-viewport" id="viewport">
+
+      <!-- SLIDE 1: COVER -->
+      <section class="slide-slot" aria-label="Slide 1">
+        <article class="slide slide-1">
+          <img class="full-photo" src="photos/slide1_pokhara_cover.jpg" alt="Morning view over Phewa Lake, Pokhara town, and the snow-capped Annapurna and Machhapuchhre range" />
+          <div class="scrim"></div>
+          <div class="cover-content">
+            <div class="cover-eyebrow">May 2027 · Hauii, Haoyee &amp; Amelia</div>
+            <h1>Pokhara</h1>
+            <p class="subtitle">the Himalayas without a trek</p>
+            <span class="dates">3 nights ideal · 4 if slower</span>
+          </div>
+          <div class="photo-credit">Photo: Gaurav Bhandari / Wikimedia Commons (CC BY-SA 4.0)</div>
+        </article>
+      </section>
+
+      <!-- SLIDE 2: OVERVIEW -->
+      <section class="slide-slot" aria-label="Slide 2">
+        <article class="slide slide-2">
+          <h2>Three nights, one base</h2>
+          <div class="day-list">
+            <div class="day-row">
+              <div class="day-thumb-wrap">
+                <img src="photos/slide9_lakeside_night.jpg" alt="Pokhara Lakeside lights by the water at night" />
+                <span class="day-thumb-credit">Saddam19</span>
+              </div>
+              <p class="body-text"><span class="day-tag">Arrive:</span> Check in by Lakeside, shake off the trip, easy dinner by the water</p>
+            </div>
+            <div class="day-row">
+              <div class="day-thumb-wrap">
+                <img src="photos/slide3_sarangkot_sunrise.jpg" alt="Sunrise over Annapurna and Machhapuchhre from Sarangkot" />
+                <span class="day-thumb-credit">Paryataksarathi</span>
+              </div>
+              <p class="body-text"><span class="day-tag">Day 1:</span> Sarangkot sunrise, optional zipline, then a Phewa boat and live music</p>
+            </div>
+            <div class="day-row">
+              <div class="day-thumb-wrap">
+                <img src="photos/slide6_begnas_lake.jpg" alt="Calm water and green hills of Begnas Lake" />
+                <span class="day-thumb-credit">Shadow Ayush</span>
+              </div>
+              <p class="body-text"><span class="day-tag">Day 2:</span> Fresh fish lunch at Begnas Lake, then Peace Pagoda and coffee</p>
+            </div>
+            <div class="day-row optional">
+              <div class="day-thumb-wrap">
+                <img src="photos/slide5_peace_pagoda.jpg" alt="World Peace Pagoda overlooking Pokhara" />
+                <span class="day-thumb-credit">SristiAwasthi21</span>
+              </div>
+              <p class="body-text"><span class="day-tag">If 4 nights:</span> Pumdikot, Devi's Falls, or a second shot at clear peaks</p>
+            </div>
+          </div>
+          <div class="highlight-banner">Back in Kathmandu by 17 May — never risk a same-day flight before flying home on 18 May</div>
+        </article>
+      </section>
+
+      <!-- SLIDE 3: SARANGKOT -->
+      <section class="slide-slot" aria-label="Slide 3">
+        <article class="slide slide-photo-top">
+          <div class="photo-box">
+            <img src="photos/slide3_sarangkot_sunrise.jpg" alt="First light turning Annapurna and Machhapuchhre golden from Sarangkot" />
+            <div class="photo-credit">Photo: Paryataksarathi / Wikimedia Commons (CC BY-SA 4.0)</div>
+          </div>
+          <div class="text-box">
+            <div>
+              <div class="eyebrow">Day 1, before dawn</div>
+              <h2>Sarangkot</h2>
+              <p class="body-text">Watch first light turn Annapurna and Fishtail pink from 1,592m. Sunrise is around 5:20am in mid-May, so we'll want to be up there by 4:50am.</p>
+            </div>
+            <div class="meta-pill">Taxi: 30–45 min | Cable car: ~RM50 return (opens 5am, 9 min)</div>
+          </div>
+        </article>
+      </section>
+
+      <!-- SLIDE 4: PHEWA LAKE -->
+      <section class="slide-slot" aria-label="Slide 4">
+        <article class="slide slide-photo-top">
+          <div class="photo-box">
+            <img src="photos/slide4_phewa_boats.jpg" alt="Colourful wooden rowboats resting along the shore of Phewa Lake" />
+            <div class="photo-credit">Photo: Saroj Pandey / Wikimedia Commons (CC BY-SA 4.0)</div>
+          </div>
+          <div class="text-box">
+            <div>
+              <div class="eyebrow">Home base</div>
+              <h2>Phewa Lake</h2>
+              <p class="body-text">Flat waterfront walks, easy cafés and live music after dark. Take a wooden rowboat out to Tal Barahi island temple in the morning while the lake is calm.</p>
+            </div>
+            <div class="meta-pill">Shore: Free | Boat: ~RM25/hr (split 3) | Temple crossing: ~RM3 each</div>
+          </div>
+        </article>
+      </section>
+
+      <!-- SLIDE 5: WORLD PEACE PAGODA -->
+      <section class="slide-slot" aria-label="Slide 5">
+        <article class="slide slide-photo-top">
+          <div class="photo-box">
+            <img src="photos/slide5_peace_pagoda.jpg" alt="White dome of the World Peace Pagoda overlooking Pokhara with Machhapuchhre in the distance" />
+            <div class="photo-credit">Photo: SristiAwasthi21 / Wikimedia Commons (CC BY-SA 4.0)</div>
+          </div>
+          <div class="text-box">
+            <div>
+              <div class="eyebrow">Day 2, afternoon</div>
+              <h2>Peace Pagoda</h2>
+              <p class="body-text">A quiet white hilltop stupa looking straight across the lake and peaks. Afterwards, wander 500m down to Mountain View Cafe for a slow coffee.</p>
+            </div>
+            <div class="meta-pill">Drive: 20–30 min + 10 min walk up | Entry: Free (dress modestly)</div>
+          </div>
+        </article>
+      </section>
+
+      <!-- SLIDE 6: BEGNAS LAKE -->
+      <section class="slide-slot" aria-label="Slide 6">
+        <article class="slide slide-photo-top">
+          <div class="photo-box">
+            <img src="photos/slide6_begnas_lake.jpg" alt="Still mirror reflection of green hills on quiet Begnas Lake" />
+            <div class="photo-credit">Photo: Shadow Ayush / Wikimedia Commons (CC BY-SA 4.0)</div>
+          </div>
+          <div class="text-box">
+            <div>
+              <div class="eyebrow">Day 2, lunch</div>
+              <h2>Begnas Lake</h2>
+              <p class="body-text">Trade the main tourist strip for still water, a slow boat ride, and grilled fresh lake fish with local spices at Fisherman's Restaurant.</p>
+            </div>
+            <div class="meta-pill">Drive: 30–45 min each way | Lunch: ~RM15–30 each | Half day</div>
+          </div>
+        </article>
+      </section>
+
+      <!-- SLIDE 7: OPTIONAL ADVENTURES & BACKUPS -->
+      <section class="slide-slot" aria-label="Slide 7">
+        <article class="slide slide-photo-top">
+          <div class="photo-box">
+            <img src="photos/slide7_paragliding.jpg" alt="Two paragliders soaring in front of snow-capped Machhapuchhre above Sarangkot" style="object-position: center 14%;" />
+            <div class="photo-credit">Photo: Sushila Gurung / Wikimedia Commons (CC BY-SA 4.0)</div>
+          </div>
+          <div class="text-box">
+            <div>
+              <div class="eyebrow">Add-ons &amp; rainy-day swaps</div>
+              <h2>Fly, or stay dry</h2>
+              <p class="body-text">Top pick is ZipFlyer (~RM248, 2-min 1.85km plunge, transfers included). Or try paragliding (~RM238) or a shared hot air balloon (~RM624). All weather-dependent.</p>
+            </div>
+            <div class="meta-pill">Rainy backups: Mountain Museum (~RM21) · Pumdikot · Devi's Falls (~RM6)</div>
+          </div>
+        </article>
+      </section>
+
+      <!-- SLIDE 8: WEATHER & GETTING THERE -->
+      <section class="slide-slot" aria-label="Slide 8">
+        <article class="slide slide-logistics">
+          <div>
+            <div class="eyebrow">Getting there &amp; May weather</div>
+            <h2>Road in, fly back</h2>
+          </div>
+
+          <div class="logistics-body">
+            <div class="weather-strip">
+              <div class="weather-title">May Weather (WMO averages)</div>
+              <div class="weather-nums">
+                <div class="weather-stat">
+                  <strong>18.4°C</strong>
+                  <span>May low</span>
+                </div>
+                <div class="weather-stat">
+                  <strong>30.1°C</strong>
+                  <span>May high</span>
+                </div>
+                <div class="weather-stat">
+                  <strong>359mm</strong>
+                  <span>May rain</span>
+                </div>
+              </div>
+              <p class="weather-note">Warm days and pre-monsoon showers. Haze or cloud can hide the peaks — keep a backup sunrise slot just in case.</p>
+            </div>
+
+            <div class="route-card">
+              <div class="route-title">Kathmandu ↔ Pokhara (~200km, one-way each)</div>
+              <div class="route-list">
+                <div class="route-row pick">
+                  <div><span class="mode">VIP sofa bus</span><span class="time">7–10h</span></div>
+                  <span class="cost">~RM42–48</span>
+                </div>
+                <div class="route-row">
+                  <div><span class="mode">Flight</span><span class="time">30m (2–3h total)</span></div>
+                  <span class="cost">~RM437–478</span>
+                </div>
+                <div class="route-row">
+                  <div><span class="mode">AC tourist bus</span><span class="time">7–10h</span></div>
+                  <span class="cost">~RM34</span>
+                </div>
+                <div class="route-row">
+                  <div><span class="mode">Private sedan</span><span class="time">6–8h</span></div>
+                  <span class="cost">~RM139–166</span>
+                </div>
+                <div class="route-row">
+                  <div><span class="mode">Private jeep</span><span class="time">6–8h</span></div>
+                  <span class="cost">~RM222</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="highlight-banner">Best combo: VIP sofa bus out + flight back (~RM479–526 each)</div>
+        </article>
+      </section>
+
+      <!-- SLIDE 9: WHERE TO SLEEP -->
+      <section class="slide-slot" aria-label="Slide 9">
+        <article class="slide slide-photo-top">
+          <div class="photo-box">
+            <img src="photos/slide9_lakeside_night.jpg" alt="Pokhara Lakeside lights reflecting across Phewa Lake with wooden boats in the foreground" style="object-position: center 68%;" />
+            <div class="photo-credit">Photo: Saddam19 / Wikimedia Commons (CC BY-SA 4.0)</div>
+          </div>
+          <div class="text-box">
+            <div>
+              <div class="eyebrow">Three or four nights</div>
+              <h2>Sleep by Lakeside</h2>
+              <p class="body-text">Stay flat by the water so food, boats and live music are all a short walk away. Silver Oaks Inn keeps it easy on budget, or take two rooms at Peninsula Lodge.</p>
+            </div>
+            <div class="meta-pill stack">
+              <div>Silver Oaks Inn: ~RM42/night each (triple w/ breakfast)</div>
+              <div>Peninsula Lodge: ~RM90/night (2 rooms) · Sarangkot ridge upgrade: +RM48</div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- SLIDE 10: INTERACTIVE BUDGET BREAKDOWN -->
+      <section class="slide-slot" aria-label="Slide 10">
+        <article class="slide slide-budget">
+          <div class="budget-grid">
+            <div class="budget-head">
+              <div class="eyebrow">Cost each, Pokhara only</div>
+              <div class="price-row">
+                <div class="big-price" id="heroTotal">~RM980</div>
+                <span class="group-badge" id="groupTotal">RM2,940 for 3</span>
+              </div>
+              <p class="sub-desc" id="budgetSubtitle">3 nights at Silver Oaks Inn, VIP sofa bus out + flight back.</p>
+            </div>
+
+            <div class="budget-controls">
+              <div class="seg-group" role="group" aria-label="Number of nights">
+                <button type="button" class="seg-btn active" id="btn3N">3 nights</button>
+                <button type="button" class="seg-btn" id="btn4N">4 nights</button>
+              </div>
+              <button type="button" class="fly-toggle-btn" id="flyToggleBtn" aria-pressed="false">
+                <span class="fly-dot"></span>
+                <span>Fly both ways</span>
+              </button>
+            </div>
+
+            <div class="chart-card">
+              <div class="chart-title">Where the money goes (per person)</div>
+              <div class="bar-list">
+                <div class="bar-item">
+                  <div class="bar-label-row"><span>Kathmandu ↔ Pokhara</span><span id="valTransport">RM500</span></div>
+                  <div class="bar-track"><div class="bar-fill" id="barTransport" style="width: 100%; background: #DDA032;"></div></div>
+                </div>
+                <div class="bar-item">
+                  <div class="bar-label-row"><span>Food &amp; coffee</span><span id="valMeals">RM156</span></div>
+                  <div class="bar-track"><div class="bar-fill" id="barMeals" style="width: 31%; background: #B85A3A;"></div></div>
+                </div>
+                <div class="bar-item">
+                  <div class="bar-label-row"><span>Room (Silver Oaks Inn)</span><span id="valStay">RM126</span></div>
+                  <div class="bar-track"><div class="bar-fill" id="barStay" style="width: 25%; background: #E3BE74;"></div></div>
+                </div>
+                <div class="bar-item">
+                  <div class="bar-label-row"><span>Shared local cars</span><span id="valCars">RM125</span></div>
+                  <div class="bar-track"><div class="bar-fill" id="barCars" style="width: 25%; background: #6FA2A3;"></div></div>
+                </div>
+                <div class="bar-item">
+                  <div class="bar-label-row"><span>Cable car, boat &amp; entries</span><span id="valFees">RM70</span></div>
+                  <div class="bar-track"><div class="bar-fill" id="barFees" style="width: 14%; background: #C8846D;"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="breakdown-box" id="tipBox">
+              Taking the VIP bus in saves ~RM410 each compared with flying both ways.
+            </div>
+
+            <p class="small-print">Checked Dec 2026 (US$1 ≈ RM4.16; NPR100 ≈ RM2.80). Excludes optional aerials, international flights, visa, insurance, and other cities.</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- SLIDE 11: CLOSING DECISIONS -->
+      <section class="slide-slot" aria-label="Slide 11">
+        <article class="slide slide-closing">
+          <h2>Three things to agree tonight</h2>
+          <div class="agree-list">
+            <div class="agree-card">1. Three nights or four? Three leaves 4 nights for Kathmandu and Chitwan; four leaves only 3.</div>
+            <div class="agree-card">2. Any sky stuff? ZipFlyer (~RM248), paragliding (~RM238), hot air balloon (~RM624), or keep our feet on the ground?</div>
+            <div class="agree-card">3. VIP sofa bus in and fly back (~RM500), or fly both ways (~RM915) to skip the highway?</div>
+          </div>
+          <p class="vote-note">How we're voting: wow-factor 30% · worthwhile experiences 25% · group interest 20% · convenience 15% · cost 10%</p>
+        </article>
+      </section>
+
+    </div>
+
+    <div class="nav-controls" aria-label="Slide navigation">
+      <button class="nav-btn" id="prevBtn" aria-label="Previous slide">&#8249;</button>
+      <div class="dots" id="dots"></div>
+      <span class="slide-counter" id="slideCounter">01 / 11</span>
+      <button class="nav-btn" id="nextBtn" aria-label="Next slide">&#8250;</button>
+      <button class="view-toggle" id="viewToggleBtn" type="button" aria-pressed="false" title="Switch between desktop widescreen and 9:16 phone preview">Phone view</button>
+    </div>
+  </div>
+
+  <script>
+    const viewport = document.getElementById('viewport');
+    const dotsContainer = document.getElementById('dots');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const sidePrevBtn = document.getElementById('sidePrevBtn');
+    const sideNextBtn = document.getElementById('sideNextBtn');
+    const slideCounter = document.getElementById('slideCounter');
+    const viewToggleBtn = document.getElementById('viewToggleBtn');
+    const slideSlots = document.querySelectorAll('.slide-slot');
+    const totalSlides = slideSlots.length;
+    let currentIndex = 0;
+
+    for (let i = 0; i < totalSlides; i++) {
+      const dot = document.createElement('button');
+      dot.className = 'dot' + (i === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
+      dot.addEventListener('click', () => goToSlide(i));
+      dotsContainer.appendChild(dot);
+    }
+
+    function syncNavState(idx) {
+      currentIndex = idx;
+      Array.from(dotsContainer.children).forEach((d, i) => {
+        d.classList.toggle('active', i === currentIndex);
+      });
+      slideCounter.textContent = `${String(currentIndex + 1).padStart(2, '0')} / ${String(totalSlides).padStart(2, '0')}`;
+      sidePrevBtn.disabled = currentIndex === 0;
+      sideNextBtn.disabled = currentIndex === totalSlides - 1;
+    }
+
+    function goToSlide(idx, instant = false) {
+      const clamped = Math.max(0, Math.min(totalSlides - 1, idx));
+      syncNavState(clamped);
+      viewport.scrollTo({
+        left: clamped * viewport.clientWidth,
+        behavior: instant ? 'instant' : 'smooth'
+      });
+    }
+
+    function updateDots() {
+      if (!viewport.clientWidth) return;
+      const idx = Math.round(viewport.scrollLeft / viewport.clientWidth);
+      if (idx !== currentIndex && idx >= 0 && idx < totalSlides) {
+        syncNavState(idx);
+      }
+    }
+
+    viewport.addEventListener('scroll', updateDots, { passive: true });
+    prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
+    nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
+    sidePrevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
+    sideNextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
+
+    viewToggleBtn.addEventListener('click', () => {
+      const isPhone = document.body.classList.toggle('phone-mode');
+      viewToggleBtn.textContent = isPhone ? 'Wide view' : 'Phone view';
+      viewToggleBtn.setAttribute('aria-pressed', String(isPhone));
+      requestAnimationFrame(() => goToSlide(currentIndex, true));
+    });
+
+    window.addEventListener('resize', () => {
+      goToSlide(currentIndex, true);
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        goToSlide(currentIndex + 1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        goToSlide(currentIndex - 1);
+      }
+    });
+
+    syncNavState(0);
+
+    // Slide 10 Interactive Budget Calculator
+    let nights = 3;
+    let flyBoth = false;
+
+    const btn3N = document.getElementById('btn3N');
+    const btn4N = document.getElementById('btn4N');
+    const flyToggleBtn = document.getElementById('flyToggleBtn');
+    const heroTotal = document.getElementById('heroTotal');
+    const groupTotal = document.getElementById('groupTotal');
+    const budgetSubtitle = document.getElementById('budgetSubtitle');
+    const tipBox = document.getElementById('tipBox');
+
+    const valTransport = document.getElementById('valTransport');
+    const valMeals = document.getElementById('valMeals');
+    const valStay = document.getElementById('valStay');
+    const valCars = document.getElementById('valCars');
+    const valFees = document.getElementById('valFees');
+
+    const barTransport = document.getElementById('barTransport');
+    const barMeals = document.getElementById('barMeals');
+    const barStay = document.getElementById('barStay');
+    const barCars = document.getElementById('barCars');
+    const barFees = document.getElementById('barFees');
+
+    function updateBudget() {
+      const transport = flyBoth ? 915 : 500;
+      const meals = nights === 3 ? 156 : 195;
+      const stay = nights === 3 ? 126 : 168;
+      const cars = 125;
+      const fees = 70;
+
+      let totalPP = 980;
+      if (nights === 3 && !flyBoth) totalPP = 980;
+      if (nights === 4 && !flyBoth) totalPP = 1060;
+      if (nights === 3 && flyBoth) totalPP = 1390;
+      if (nights === 4 && flyBoth) totalPP = 1470;
+
+      const maxVal = Math.max(transport, meals, stay, cars, fees);
+
+      heroTotal.textContent = `~RM${totalPP.toLocaleString()}`;
+      groupTotal.textContent = `RM${(totalPP * 3).toLocaleString()} for 3`;
+      budgetSubtitle.textContent = `${nights} nights at Silver Oaks Inn, ${flyBoth ? 'flying both ways' : 'VIP sofa bus out + flight back'}.`;
+      tipBox.textContent = flyBoth
+        ? 'Flying both ways skips the 7–10h highway, adding ~RM410 each vs taking the VIP bus in.'
+        : 'Taking the VIP bus in saves ~RM410 each compared with flying both ways.';
+
+      valTransport.textContent = `RM${transport}`;
+      valMeals.textContent = `RM${meals}`;
+      valStay.textContent = `RM${stay}`;
+      valCars.textContent = `RM${cars}`;
+      valFees.textContent = `RM${fees}`;
+
+      barTransport.style.width = `${(transport / maxVal) * 100}%`;
+      barMeals.style.width = `${(meals / maxVal) * 100}%`;
+      barStay.style.width = `${(stay / maxVal) * 100}%`;
+      barCars.style.width = `${(cars / maxVal) * 100}%`;
+      barFees.style.width = `${(fees / maxVal) * 100}%`;
+
+      btn3N.classList.toggle('active', nights === 3);
+      btn4N.classList.toggle('active', nights === 4);
+      flyToggleBtn.classList.toggle('active', flyBoth);
+      flyToggleBtn.setAttribute('aria-pressed', String(flyBoth));
+    }
+
+    btn3N.addEventListener('click', () => { nights = 3; updateBudget(); });
+    btn4N.addEventListener('click', () => { nights = 4; updateBudget(); });
+    flyToggleBtn.addEventListener('click', () => { flyBoth = !flyBoth; updateBudget(); });
+
+    updateBudget();
+  </script>
+</body>
+</html>
